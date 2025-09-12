@@ -1,2 +1,15 @@
 @import "tailwindcss";
 
+/* backend notes 
+1.install nodejs
+2.npm init -y click enter
+3.code .
+your files have to show green to show that they are being tracked by github
+so you have to create a repository first.
+4.install express npm install express
+5.add .gitinit file
+6.create index.js file
+ type node index.js after typing the code in index.js file
+ after type http://localhost:5000
+ You can use the same port for different projects as long they dont run at the same time
+*/

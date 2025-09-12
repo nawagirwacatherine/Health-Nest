@@ -1,0 +1,50 @@
+const express = require('express');
+const app = express();
+const PORT = 5000;
+app.get('/', (request, response) =>{
+    response.send('my backen');
+});
+
+//Http methods: GET,POST, PUT, DELETE, PATCH
+app.get('/about', (req, res) => {
+    res.send('This is my about page');
+});
+
+app.get('/contact', (req, res) => {
+    response.send('This is my contacts page');
+
+});
+
+app.get('/projects', (req,res)=>{
+res.send('This page is for my projects')
+})
+
+//Route parameters
+app.get('/users/:id',(req,res) => {
+    const userId = req.params.id;
+    res.send('User ID is:' + userId);
+});
+
+//Query parameters
+app.get('/search',(req,res) => {
+    const query = req.query.q;
+    res.send('You searched for: ' + query);
+})
+
+//JSON response
+app.get('/products',(req,res)=>{
+    const products = [
+        {id: 1, name: 'product1', price: 300},
+        {id: 2, name: 'product 2', price: 2000},
+        {id: 3, name: 'product 3', price: 400},
+        {id: 4, name : 'product 4', price: 600}
+
+    ];
+
+    res.json(products);
+});
+
+app.listen(PORT,() => {
+    console.log('server is running on' + PORT)
+})
+

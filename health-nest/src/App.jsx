@@ -1,20 +1,19 @@
-
+import React from 'react'
 import './App.css'
+import { LuHeart } from "react-icons/lu";
 
-function App() {
-  
-
+const App = () => {
   return (
     <>
-    <div className='flex bg-red-700'>
-      <div>
-        <h1>To do list</h1>
-      </div>
-
-      <div>What i achieved today</div>
-
-      <div> What i plan to achieve tomorrow</div>
-      </div>
+    <div className='flex p-6 text-'><LuHeart className='text-green-700'/>Health-Nest</div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  
     </>
   )
 }
