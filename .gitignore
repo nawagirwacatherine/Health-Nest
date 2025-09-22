@@ -1,1 +1,6 @@
-node-modules
+/node-modules
+
+# I have nodemod installed i donot need to run my app manually using node 
+# then index.js
+# i have to do npm run dev
+# views where you put all of your html files, install ejs a view engine so that we use html files

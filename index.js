@@ -1,8 +1,15 @@
 const express = require('express');
 const app = express();
 const PORT = 5000;
+
+app.set('view engine', 'ejs')
 app.get('/', (request, response) =>{
-    response.send('my backen');
+    // response.send('my backen');
+    // response.render("index")
+    console.log("Here")    
+    // response.download("index.js")
+    response.render("index", {text:'World'})
+    
 });
 
 //Http methods: GET,POST, PUT, DELETE, PATCH
@@ -20,10 +27,10 @@ res.send('This page is for my projects')
 })
 
 //Route parameters
-app.get('/users/:id',(req,res) => {
-    const userId = req.params.id;
-    res.send('User ID is:' + userId);
-});
+// app.get('/users/:id',(req,res) => {
+//     const userId = req.params.id;
+//     res.send('User ID is:' + userId);
+// });
 
 //Query parameters
 app.get('/search',(req,res) => {
@@ -43,6 +50,9 @@ app.get('/products',(req,res)=>{
 
     res.json(products);
 });
+
+const userRouter = require('./routes/users')
+app.use("/users", userRouter)
 
 app.listen(PORT,() => {
     console.log('server is running on' + PORT)
