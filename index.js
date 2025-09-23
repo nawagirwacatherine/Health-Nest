@@ -2,7 +2,7 @@ const express = require('express');
 const app = express();
 const PORT = 5000;
 
-// app.set('view engine', 'ejs')
+app.set('view engine', 'ejs')
 app.get('/', (request, response) =>{
     // response.send('my backen');
     // response.render("index")
@@ -51,8 +51,23 @@ app.get('/products',(req,res)=>{
     res.json(products);
 });
 
-const userRouter = require('./routes/users')
+const userRouter = require('./routes/users');
+const router = require('./routes/users');
 app.use("/users", userRouter)
+
+router
+.route("/:id" )
+.get((req, res) => {
+    res.send(`Get User with ID ${req.params.id}`)
+})
+
+.put((req, res) => {
+    res.send(`Update User with ID ${req.params.id}`)
+})
+
+.delete((req,res) => {
+    res.send(`Delete User with ID ${req.params.id}`)
+})
 
 app.listen(PORT,() => {
     console.log('server is running on' + PORT)
