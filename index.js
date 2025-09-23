@@ -2,7 +2,7 @@ const express = require('express');
 const app = express();
 const PORT = 5000;
 
-app.set('view engine', 'ejs')
+// app.set('view engine', 'ejs')
 app.get('/', (request, response) =>{
     // response.send('my backen');
     // response.render("index")
@@ -57,4 +57,7 @@ app.use("/users", userRouter)
 app.listen(PORT,() => {
     console.log('server is running on' + PORT)
 })
+
+
+// Mern projects
 
