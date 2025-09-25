@@ -2,15 +2,20 @@ const express = require('express');
 const app = express();
 const PORT = 5000;
 
+
+app.use(express.static("public"))
+
 app.set('view engine', 'ejs')
-app.get('/', (request, response) =>{
-    // response.send('my backen');
-    // response.render("index")
-    console.log("Here")    
-    // response.download("index.js")
-    response.render("index", {text:'World'})
+app.use(logger)
+
+// app.get('/', (request, response) =>{
+//     response.send('my backen');
+//     response.render("index")
+//     console.log("Here")    
+//     response.download("index.js")
+//     response.render("index", {text:'World'})
     
-});
+// });
 
 //Http methods: GET,POST, PUT, DELETE, PATCH
 app.get('/about', (req, res) => {
@@ -26,11 +31,7 @@ app.get('/projects', (req,res)=>{
 res.send('This page is for my projects')
 })
 
-//Route parameters
-// app.get('/users/:id',(req,res) => {
-//     const userId = req.params.id;
-//     res.send('User ID is:' + userId);
-// });
+
 
 //Query parameters
 app.get('/search',(req,res) => {
@@ -55,19 +56,9 @@ const userRouter = require('./routes/users');
 const router = require('./routes/users');
 app.use("/users", userRouter)
 
-router
-.route("/:id" )
-.get((req, res) => {
-    res.send(`Get User with ID ${req.params.id}`)
-})
 
-.put((req, res) => {
-    res.send(`Update User with ID ${req.params.id}`)
-})
 
-.delete((req,res) => {
-    res.send(`Delete User with ID ${req.params.id}`)
-})
+
 
 app.listen(PORT,() => {
     console.log('server is running on' + PORT)
