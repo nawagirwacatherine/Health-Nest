@@ -1,23 +1,27 @@
 const express = require('express');
 const app = express();
+const errorHandler = require("./middleware/errorHandler");
 const PORT = 5000;
 
 
 app.use(express.static("public"))
+app.use("/api/contacts", require("./routes/contactRoutes"));
+app.use(express.json);
 
 app.set('view engine', 'ejs')
 app.use(logger)
+app.use(errorHandler);
 
-// app.get('/', (request, response) =>{
-//     response.send('my backen');
-//     response.render("index")
-//     console.log("Here")    
-//     response.download("index.js")
-//     response.render("index", {text:'World'})
+app.get('/', (request, response) =>{
+    response.send('my backen');
+    response.render("index")
+    console.log("Here")    
+    response.download("index.js")
+    response.render("index", {text:'World'})
     
-// });
+});
 
-//Http methods: GET,POST, PUT, DELETE, PATCH
+// Http methods: GET,POST, PUT, DELETE, PATCH
 app.get('/about', (req, res) => {
     res.send('This is my about page');
 });
@@ -66,4 +70,6 @@ app.listen(PORT,() => {
 
 
 // Mern projects
+
+
 
