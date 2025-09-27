@@ -13,3 +13,6 @@ so you have to create a repository first.
  after type http://localhost:5000
  You can use the same port for different projects as long they dont run at the same time
 */
+
+/* Instead of writting try and catch error block, you can use asyncHandler by installing it. */
+/* Install bcrypt for controlling password */
